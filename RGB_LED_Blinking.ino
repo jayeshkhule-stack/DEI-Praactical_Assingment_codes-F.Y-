@@ -1,11 +1,42 @@
-// Aim: Blink an RGB LED in red, green and blue colours.
-// R -> 9, G -> 10, B -> 11 (PWM pins, common cathode).
-const int r=9,g=10,b=11;
-void setColour(int R,int G,int B){ analogWrite(r,R); analogWrite(g,G); analogWrite(b,B); }
-void setup(){ pinMode(r,OUTPUT); pinMode(g,OUTPUT); pinMode(b,OUTPUT); }
-void loop(){
-  setColour(255,0,0); delay(1000);
-  setColour(0,255,0); delay(1000);
-  setColour(0,0,255); delay(1000);
-  setColour(255,255,0); delay(1000);
+// Positive (Anode) pins
+const int redPin = 13;
+const int yellowPin = 12;
+const int greenPin = 11;
+
+// Negative (Cathode) pins acting as Ground
+const int redGnd = 10;
+const int yellowGnd = 9;
+const int greenGnd = 8;
+
+void setup() {
+  // Set all used pins as outputs
+  pinMode(redPin, OUTPUT);
+  pinMode(yellowPin, OUTPUT);
+  pinMode(greenPin, OUTPUT);
+  
+  pinMode(redGnd, OUTPUT);
+  pinMode(yellowGnd, OUTPUT);
+  pinMode(greenGnd, OUTPUT);
+
+  // Set the "ground" pins LOW permanently
+  digitalWrite(redGnd, LOW);
+  digitalWrite(yellowGnd, LOW);
+  digitalWrite(greenGnd, LOW);
+}
+
+void loop() {
+  // Turn Red ON
+  digitalWrite(redPin, HIGH);
+  delay(500);
+  digitalWrite(redPin, LOW);
+
+  // Turn Yellow ON
+  digitalWrite(yellowPin, HIGH);
+  delay(500);
+  digitalWrite(yellowPin, LOW);
+
+  // Turn Green ON
+  digitalWrite(greenPin, HIGH);
+  delay(500);
+  digitalWrite(greenPin, LOW);
 }
