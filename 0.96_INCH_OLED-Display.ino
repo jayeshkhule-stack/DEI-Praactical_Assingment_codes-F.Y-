@@ -1,17 +1,36 @@
-// Aim: Display text on 0.96 inch OLED (SSD1306, I2C).
-// Libraries: Adafruit SSD1306 + Adafruit GFX.
 #include <Wire.h>
 #include <Adafruit_GFX.h>
 #include <Adafruit_SSD1306.h>
-Adafruit_SSD1306 display(128,64,&Wire,-1);
-void setup(){
-  display.begin(SSD1306_SWITCHCAPVCC,0x3C);
+
+#define SCREEN_WIDTH 128
+#define SCREEN_HEIGHT 64
+#define OLED_RESET -1
+#define SCREEN_ADDRESS 0x3C
+
+Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, OLED_RESET);
+
+void setup() {
+  Serial.begin(9600);
+  if (!display.begin(SSD1306_SWITCHCAPVCC, SCREEN_ADDRESS)) {
+    Serial.println(F("SSD1306 allocation failed"));
+    for (;;);
+  }
+
   display.clearDisplay();
   display.setTextSize(1);
-  display.setTextColor(WHITE);
-  display.setCursor(0,0);
-  display.println("Hello Jayesh");
-  display.println("DEI Practical");
+  display.setTextColor(SSD1306_WHITE);
+
+  display.setCursor(0, 8);
+  display.println("Name : Jayesh");
+
+  display.setCursor(0, 28);
+  display.println("Enroll : ADT26SAIB0077");
+
+  display.setCursor(0, 48);
+  display.println("Class : SOAI-2 (Batch-2)");
+
   display.display();
 }
-void loop(){}
+
+void loop() {
+}
