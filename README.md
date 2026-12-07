@@ -8,7 +8,7 @@
 
 **Name:** Jayesh
 
-**PRN / Enrollment No.:** _(to be filled)_
+**Enrollment No.:** ADT26SAIB0077
 
 This repository contains the source code, circuit connections and expected outputs for the Arduino and ESP32 laboratory practicals.
 
