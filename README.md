@@ -15,16 +15,16 @@ This repository contains the source code, circuit connections and expected outpu
 ## Index of Practicals
 
 1. [LED Blinking using Arduino UNO](#1-led-blinking-using-arduino-uno)  
-2. [LED Blinking using ESP32](#2-led-blinking-using-esp32)  
+2. [RGB LED Blinking](#2-rgb-led-blinking)  
 3. [Interface Switch to Control LED](#3-interface-switch-to-control-led)  
-4. [RGB LED Blinking](#4-rgb-led-blinking)  
-5. [Interface Potentiometer to Read Analog Value](#5-interface-potentiometer-to-read-analog-value)  
-6. [TMP36 Temperature Sensor](#6-tmp36-temperature-sensor)  
-7. [Interface Ultrasonic Sensor](#7-interface-ultrasonic-sensor)  
-8. [MPU6050 Accel-Gyro to Display X, Y and Z](#8-mpu6050-accel-gyro-to-display-x-y-and-z)  
-9. [Interface 16x2 LCD with 4-bit Data](#9-interface-16x2-lcd-with-4-bit-data)  
-10. [0.96 inch OLED Display](#10-096-inch-oled-display)  
-11. [MAX7219 LED Dot Matrix](#11-max7219-led-dot-matrix)  
+4. [Interface Potentiometer to Read Analog Value](#4-interface-potentiometer-to-read-analog-value)  
+5. [Interface Ultrasonic Sensor](#5-interface-ultrasonic-sensor)  
+6. [Interface 16x2 LCD with 4-bit Data](#6-interface-16x2-lcd-with-4-bit-data)  
+7. [TMP36 Temperature Sensor](#7-tmp36-temperature-sensor)  
+8. [MAX7219 LED Dot Matrix](#8-max7219-led-dot-matrix)  
+9. [0.96 inch OLED Display](#9-096-inch-oled-display)  
+10. [MPU6050 Accel-Gyro to Display X, Y and Z](#10-mpu6050-accel-gyro-to-display-x-y-and-z)  
+11. [LED Blinking using ESP32](#11-led-blinking-using-esp32)  
 
 ## 1. LED Blinking using Arduino UNO
 
@@ -60,79 +60,7 @@ void loop()
 
 The LED turns ON for 1 second and OFF for 1 second, repeatedly.
 
-## 2. LED Blinking using ESP32
-
-**File:** `LED_blinking_using_ESP32.ino`
-
-### Objective
-
-To blink the onboard LED of the ESP32 board.
-
-### Circuit Connections
-
-Onboard LED is connected internally to GPIO 2; no external wiring needed.
-
-### Code
-
-```cpp
-#define ONBOARD_LED 2
-
-void setup() {
-  pinMode(ONBOARD_LED, OUTPUT);
-}
-
-void loop() {
-  digitalWrite(ONBOARD_LED, HIGH);
-  delay(1000);
-  digitalWrite(ONBOARD_LED, LOW);
-  delay(1000);
-}
-```
-
-### Output
-
-The onboard LED turns ON and OFF every 1 second.
-
-## 3. Interface Switch to Control LED
-
-**File:** `Switch_to_control_LED.ino`
-
-### Objective
-
-To control an LED using a push button switch.
-
-### Circuit Connections
-
-Switch between pin 2 and GND (internal pull-up enabled); LED anode to pin 13 through 220 ohm, cathode to GND.
-
-### Code
-
-```cpp
-const int buttonPin = 2; 
-const int ledPin = 13;   
-
-void setup() {
-  pinMode(ledPin, OUTPUT);
-  pinMode(buttonPin, INPUT_PULLUP); // Uses internal resistor
-}
-
-void loop() {
-  int buttonState = digitalRead(buttonPin);
-  
-  // LOW means the button is pressed (due to pull-up)
-  if (buttonState == LOW) { 
-    digitalWrite(ledPin, HIGH);
-  } else {
-    digitalWrite(ledPin, LOW);
-  }
-}
-```
-
-### Output
-
-LED stays ON while the switch is pressed and turns OFF when released.
-
-## 4. RGB LED Blinking
+## 2. RGB LED Blinking
 
 **File:** `RGB_LED_Blinking.ino`
 
@@ -195,7 +123,46 @@ void loop() {
 
 Red, yellow and green LEDs turn ON one after another in a repeating sequence.
 
-## 5. Interface Potentiometer to Read Analog Value
+## 3. Interface Switch to Control LED
+
+**File:** `Switch_to_control_LED.ino`
+
+### Objective
+
+To control an LED using a push button switch.
+
+### Circuit Connections
+
+Switch between pin 2 and GND (internal pull-up enabled); LED anode to pin 13 through 220 ohm, cathode to GND.
+
+### Code
+
+```cpp
+const int buttonPin = 2; 
+const int ledPin = 13;   
+
+void setup() {
+  pinMode(ledPin, OUTPUT);
+  pinMode(buttonPin, INPUT_PULLUP); // Uses internal resistor
+}
+
+void loop() {
+  int buttonState = digitalRead(buttonPin);
+  
+  // LOW means the button is pressed (due to pull-up)
+  if (buttonState == LOW) { 
+    digitalWrite(ledPin, HIGH);
+  } else {
+    digitalWrite(ledPin, LOW);
+  }
+}
+```
+
+### Output
+
+LED stays ON while the switch is pressed and turns OFF when released.
+
+## 4. Interface Potentiometer to Read Analog Value
 
 **File:** `Potentiometer_to_read_analog_value.ino`
 
@@ -226,59 +193,7 @@ void loop() {
 
 Serial Monitor shows the ADC value (0-1023) as the knob is turned.
 
-## 6. TMP36 Temperature Sensor
-
-**File:** `TMP_36_TEMPRATURE_sensor.ino`
-
-### Objective
-
-To measure temperature using the TMP36 sensor and turn ON an LED above 25 degree C.
-
-### Circuit Connections
-
-TMP36 output (middle pin) to A0, VCC to 5V, GND to GND; LED anode to pin 7 through 220 ohm, cathode to GND.
-
-### Code
-
-```cpp
-const int tempPin = A0;  // TMP36 middle pin
-const int ledPin = 7;    // LED connection
-
-void setup() {
-  Serial.begin(9600);
-  pinMode(ledPin, OUTPUT);
-}
-
-void loop() {
-  // Read the analog value from the sensor
-  int reading = analogRead(tempPin);
-  
-  // Convert the reading to voltage (assuming 5V reference)
-  float voltage = reading * (5.0 / 1024.0);
-  
-  // Convert the voltage to temperature in Celsius
-  float temperatureC = (voltage - 0.5) * 100.0;
-  
-  Serial.print("Temperature: ");
-  Serial.print(temperatureC);
-  Serial.println(" C");
-  
-  // Turn on the LED if the temperature is above 25 degrees Celsius
-  if (temperatureC > 25.0) {
-    digitalWrite(ledPin, HIGH);
-  } else {
-    digitalWrite(ledPin, LOW);
-  }
-  
-  delay(1000); // Wait 1 second before the next reading
-}
-```
-
-### Output
-
-Serial Monitor displays temperature in degree C; LED turns ON when temperature is above 25 C.
-
-## 7. Interface Ultrasonic Sensor
+## 5. Interface Ultrasonic Sensor
 
 **File:** `Ultrasonic_sensor.ino`
 
@@ -346,7 +261,202 @@ long microsecondsToCentimeters(long microseconds) {
 
 Serial Monitor displays distance in inches and centimetres.
 
-## 8. MPU6050 Accel-Gyro to Display X, Y and Z
+## 6. Interface 16x2 LCD with 4-bit Data
+
+**File:** `16x2_LED_With_4-bit_Data.ino`
+
+### Objective
+
+To display name and enrollment number on a 16x2 LCD in 4-bit mode.
+
+### Circuit Connections
+
+RS to pin 12, E to pin 11, D4-D7 to pins 5, 4, 3, 2; VDD to 5V, VSS/RW to GND, V0 through potentiometer for contrast.
+
+### Code
+
+```cpp
+#include <LiquidCrystal.h>
+
+LiquidCrystal lcd_1(12, 11, 5, 4, 3, 2);
+
+void setup()
+{
+  lcd_1.begin(16, 2); // Set up the number of columns and rows on the LCD.
+
+  // Print your name on the first row (row 0)
+  lcd_1.print("Jayesh");
+
+  // Set the cursor to column 0, line 1 (the second row)
+  lcd_1.setCursor(0, 1);
+  
+  // Print your roll number
+  lcd_1.print("ADT26SAIB0077"); 
+}
+
+void loop()
+{
+  // The loop stays empty because the text does not need to update continuously
+}
+```
+
+### Output
+
+LCD displays name on the first row and enrollment number on the second row.
+
+## 7. TMP36 Temperature Sensor
+
+**File:** `TMP_36_TEMPRATURE_sensor.ino`
+
+### Objective
+
+To measure temperature using the TMP36 sensor and turn ON an LED above 25 degree C.
+
+### Circuit Connections
+
+TMP36 output (middle pin) to A0, VCC to 5V, GND to GND; LED anode to pin 7 through 220 ohm, cathode to GND.
+
+### Code
+
+```cpp
+const int tempPin = A0;  // TMP36 middle pin
+const int ledPin = 7;    // LED connection
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(ledPin, OUTPUT);
+}
+
+void loop() {
+  // Read the analog value from the sensor
+  int reading = analogRead(tempPin);
+  
+  // Convert the reading to voltage (assuming 5V reference)
+  float voltage = reading * (5.0 / 1024.0);
+  
+  // Convert the voltage to temperature in Celsius
+  float temperatureC = (voltage - 0.5) * 100.0;
+  
+  Serial.print("Temperature: ");
+  Serial.print(temperatureC);
+  Serial.println(" C");
+  
+  // Turn on the LED if the temperature is above 25 degrees Celsius
+  if (temperatureC > 25.0) {
+    digitalWrite(ledPin, HIGH);
+  } else {
+    digitalWrite(ledPin, LOW);
+  }
+  
+  delay(1000); // Wait 1 second before the next reading
+}
+```
+
+### Output
+
+Serial Monitor displays temperature in degree C; LED turns ON when temperature is above 25 C.
+
+## 8. MAX7219 LED Dot Matrix
+
+**File:** `MAX_7219-4_pin_LED_Dot_matrix.ino`
+
+### Objective
+
+To scroll text on a MAX7219 4-in-1 LED dot matrix using the MD_Parola library.
+
+### Circuit Connections
+
+MAX7219 VCC to 5V, GND to GND, DIN to pin 11, CLK to pin 13, CS to pin 10.
+
+### Code
+
+```cpp
+#include <MD_Parola.h>
+#include <MD_MAX72xx.h>
+#include <SPI.h>
+
+#define HARDWARE_TYPE MD_MAX72XX::FC16_HW
+#define MAX_DEVICES 4
+#define CS_PIN 10
+
+MD_Parola myDisplay = MD_Parola(HARDWARE_TYPE, CS_PIN, MAX_DEVICES);
+
+void setup() {
+  myDisplay.begin();
+  myDisplay.setIntensity(5);
+  myDisplay.displayClear();
+  myDisplay.displayText("Hello World", PA_CENTER, 75, 0, PA_SCROLL_RIGHT, PA_SCROLL_RIGHT);
+}
+
+void loop() {
+  if (myDisplay.displayAnimate()) {
+    myDisplay.displayReset();
+  }
+}
+```
+
+### Output
+
+'Hello World' scrolls across the 4 dot matrix modules.
+
+## 9. 0.96 inch OLED Display
+
+**File:** `0.96_INCH_OLED-Display.ino`
+
+### Objective
+
+To display name, enrollment number and class on a 0.96 inch SSD1306 OLED using I2C.
+
+### Circuit Connections
+
+OLED VCC to 5V, GND to GND, SDA to A4, SCL to A5.
+
+### Code
+
+```cpp
+#include <Wire.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_SSD1306.h>
+
+#define SCREEN_WIDTH 128
+#define SCREEN_HEIGHT 64
+#define OLED_RESET -1
+#define SCREEN_ADDRESS 0x3C
+
+Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, OLED_RESET);
+
+void setup() {
+  Serial.begin(9600);
+  if (!display.begin(SSD1306_SWITCHCAPVCC, SCREEN_ADDRESS)) {
+    Serial.println(F("SSD1306 allocation failed"));
+    for (;;);
+  }
+
+  display.clearDisplay();
+  display.setTextSize(1);
+  display.setTextColor(SSD1306_WHITE);
+
+  display.setCursor(0, 8);
+  display.println("Name : Jayesh");
+
+  display.setCursor(0, 28);
+  display.println("Enroll : ADT26SAIB0077");
+
+  display.setCursor(0, 48);
+  display.println("Class : SOAI-2 (Batch-2)");
+
+  display.display();
+}
+
+void loop() {
+}
+```
+
+### Output
+
+OLED displays name, enrollment number and class.
+
+## 10. MPU6050 Accel-Gyro to Display X, Y and Z
 
 **File:** `MPU6050_ACCEGYRO_To_display_X_Y_Z.ino`
 
@@ -414,145 +524,35 @@ void loop() {
 
 Serial Monitor (115200 baud) shows X, Y, Z acceleration and gyro values.
 
-## 9. Interface 16x2 LCD with 4-bit Data
+## 11. LED Blinking using ESP32
 
-**File:** `16x2_LED_With_4-bit_Data.ino`
+**File:** `LED_blinking_using_ESP32.ino`
 
 ### Objective
 
-To display name and enrollment number on a 16x2 LCD in 4-bit mode.
+To blink the onboard LED of the ESP32 board.
 
 ### Circuit Connections
 
-RS to pin 12, E to pin 11, D4-D7 to pins 5, 4, 3, 2; VDD to 5V, VSS/RW to GND, V0 through potentiometer for contrast.
+Onboard LED is connected internally to GPIO 2; no external wiring needed.
 
 ### Code
 
 ```cpp
-#include <LiquidCrystal.h>
-
-LiquidCrystal lcd_1(12, 11, 5, 4, 3, 2);
-
-void setup()
-{
-  lcd_1.begin(16, 2); // Set up the number of columns and rows on the LCD.
-
-  // Print your name on the first row (row 0)
-  lcd_1.print("Jayesh");
-
-  // Set the cursor to column 0, line 1 (the second row)
-  lcd_1.setCursor(0, 1);
-  
-  // Print your roll number
-  lcd_1.print("ADT26SAIB0077"); 
-}
-
-void loop()
-{
-  // The loop stays empty because the text does not need to update continuously
-}
-```
-
-### Output
-
-LCD displays name on the first row and enrollment number on the second row.
-
-## 10. 0.96 inch OLED Display
-
-**File:** `0.96_INCH_OLED-Display.ino`
-
-### Objective
-
-To display name, enrollment number and class on a 0.96 inch SSD1306 OLED using I2C.
-
-### Circuit Connections
-
-OLED VCC to 5V, GND to GND, SDA to A4, SCL to A5.
-
-### Code
-
-```cpp
-#include <Wire.h>
-#include <Adafruit_GFX.h>
-#include <Adafruit_SSD1306.h>
-
-#define SCREEN_WIDTH 128
-#define SCREEN_HEIGHT 64
-#define OLED_RESET -1
-#define SCREEN_ADDRESS 0x3C
-
-Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, OLED_RESET);
+#define ONBOARD_LED 2
 
 void setup() {
-  Serial.begin(9600);
-  if (!display.begin(SSD1306_SWITCHCAPVCC, SCREEN_ADDRESS)) {
-    Serial.println(F("SSD1306 allocation failed"));
-    for (;;);
-  }
-
-  display.clearDisplay();
-  display.setTextSize(1);
-  display.setTextColor(SSD1306_WHITE);
-
-  display.setCursor(0, 8);
-  display.println("Name : Jayesh");
-
-  display.setCursor(0, 28);
-  display.println("Enroll : ADT26SAIB0077");
-
-  display.setCursor(0, 48);
-  display.println("Class : SOAI-2 (Batch-2)");
-
-  display.display();
+  pinMode(ONBOARD_LED, OUTPUT);
 }
 
 void loop() {
+  digitalWrite(ONBOARD_LED, HIGH);
+  delay(1000);
+  digitalWrite(ONBOARD_LED, LOW);
+  delay(1000);
 }
 ```
 
 ### Output
 
-OLED displays name, enrollment number and class.
-
-## 11. MAX7219 LED Dot Matrix
-
-**File:** `MAX_7219-4_pin_LED_Dot_matrix.ino`
-
-### Objective
-
-To scroll text on a MAX7219 4-in-1 LED dot matrix using the MD_Parola library.
-
-### Circuit Connections
-
-MAX7219 VCC to 5V, GND to GND, DIN to pin 11, CLK to pin 13, CS to pin 10.
-
-### Code
-
-```cpp
-#include <MD_Parola.h>
-#include <MD_MAX72xx.h>
-#include <SPI.h>
-
-#define HARDWARE_TYPE MD_MAX72XX::FC16_HW
-#define MAX_DEVICES 4
-#define CS_PIN 10
-
-MD_Parola myDisplay = MD_Parola(HARDWARE_TYPE, CS_PIN, MAX_DEVICES);
-
-void setup() {
-  myDisplay.begin();
-  myDisplay.setIntensity(5);
-  myDisplay.displayClear();
-  myDisplay.displayText("Hello World", PA_CENTER, 75, 0, PA_SCROLL_RIGHT, PA_SCROLL_RIGHT);
-}
-
-void loop() {
-  if (myDisplay.displayAnimate()) {
-    myDisplay.displayReset();
-  }
-}
-```
-
-### Output
-
-'Hello World' scrolls across the 4 dot matrix modules.
+The onboard LED turns ON and OFF every 1 second.
