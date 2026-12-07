@@ -4,7 +4,7 @@
 
 **Institution:** School of Artificial Intelligence, MIT-ADT University, Rajbaug, Loni-Kalbhor, Pune
 
-**Class:** SOAI-1 (Division 2 - Batch II)
+**Class:** SOAI-2 (Batch-2)
 
 **Name:** Jayesh
 
