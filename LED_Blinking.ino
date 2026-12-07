@@ -1,7 +1,13 @@
-// Aim: Blink an LED connected to pin 13 with a 1 second delay.
-const int ledPin = 13;
-void setup() { pinMode(ledPin, OUTPUT); }
-void loop() {
-  digitalWrite(ledPin, HIGH); delay(1000); // LED ON
-  digitalWrite(ledPin, LOW);  delay(1000); // LED OFF
+// C++ code
+void setup()
+{
+  pinMode(8, OUTPUT);
+}
+
+void loop()
+{
+  digitalWrite(8, HIGH);
+  delay(1000); // Wait for 1000 millisecond(s)
+  digitalWrite(8, LOW);
+  delay(1000); // Wait for 1000 millisecond(s)
 }
