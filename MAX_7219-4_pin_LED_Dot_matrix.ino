@@ -1,16 +1,22 @@
-// Aim: Display a pattern on MAX7219 8x8 LED dot matrix.
-// DIN=11, CLK=13, CS=10. Library: LedControl.
-#include <LedControl.h>
-LedControl lc = LedControl(11,13,10,1);
-byte heart[8] = {0x00,0x66,0xFF,0xFF,0xFF,0x7E,0x3C,0x18};
-void setup(){
-  lc.shutdown(0,false);
-  lc.setIntensity(0,8);
-  lc.clearDisplay(0);
+#include <MD_Parola.h>
+#include <MD_MAX72xx.h>
+#include <SPI.h>
+
+#define HARDWARE_TYPE MD_MAX72XX::FC16_HW
+#define MAX_DEVICES 4
+#define CS_PIN 10
+
+MD_Parola myDisplay = MD_Parola(HARDWARE_TYPE, CS_PIN, MAX_DEVICES);
+
+void setup() {
+  myDisplay.begin();
+  myDisplay.setIntensity(5);
+  myDisplay.displayClear();
+  myDisplay.displayText("Hello World", PA_CENTER, 75, 0, PA_SCROLL_RIGHT, PA_SCROLL_RIGHT);
 }
-void loop(){
-  for(int i=0;i<8;i++) lc.setRow(0,i,heart[i]);
-  delay(1000);
-  lc.clearDisplay(0);
-  delay(500);
+
+void loop() {
+  if (myDisplay.displayAnimate()) {
+    myDisplay.displayReset();
+  }
 }
