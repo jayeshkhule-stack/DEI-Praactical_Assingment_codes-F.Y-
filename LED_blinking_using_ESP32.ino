@@ -1,7 +1,12 @@
-// Aim: Blink the onboard LED of ESP32 (GPIO 2).
-const int ledPin = 2;
-void setup() { pinMode(ledPin, OUTPUT); }
+#define ONBOARD_LED 2
+
+void setup() {
+  pinMode(ONBOARD_LED, OUTPUT);
+}
+
 void loop() {
-  digitalWrite(ledPin, HIGH); delay(500);
-  digitalWrite(ledPin, LOW);  delay(500);
+  digitalWrite(ONBOARD_LED, HIGH);
+  delay(1000);
+  digitalWrite(ONBOARD_LED, LOW);
+  delay(1000);
 }
